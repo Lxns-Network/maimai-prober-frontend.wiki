@@ -14,4 +14,4 @@
 ## 开发者文档
 
 - 申请成为开发者
-- API 列表
+- [API 列表](https://github.com/Lxns-Network/maimai-prober-frontend/wiki/API-%E5%88%97%E8%A1%A8)
