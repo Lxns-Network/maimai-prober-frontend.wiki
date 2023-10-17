@@ -7,7 +7,7 @@
 ## 用户使用手册
 
 - 注册并登录到查分器
-- 同步游戏数据
+- [同步游戏数据](https://github.com/Lxns-Network/maimai-prober-frontend/wiki/%E5%90%8C%E6%AD%A5%E6%B8%B8%E6%88%8F%E6%95%B0%E6%8D%AE)
 - 成绩管理
 - 使用 LxBot 查询 Best 50
 
