@@ -4,6 +4,8 @@
 
 在这里，你可以作为用户查阅基本的查分器使用方法，也可以作为开发者了解如何对接查分器。
 
+![查分器例图](https://github.com/Lxns-Network/maimai-prober-frontend/assets/35451392/d41c3591-bf23-4860-85b0-db1db812ce9d)
+
 ## 用户使用手册
 
 - 注册并登录到查分器
