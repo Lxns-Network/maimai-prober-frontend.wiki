@@ -7,15 +7,194 @@
 Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 ```
 
+## 响应结构
+
+结果将会以 JSON 格式响应：
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `success` | `bool` | 请求是否成功处理 |
+| `code` | `int` | HTTP 状态码，通常为 `200` |
+| `message` | `string` | 值可空，请求失败理由 |
+| `data` | `dict` 或 `list` | 值可空，请求结果 |
+
 ## 舞萌 DX
 
 ### POST `/api/v0/maimai/player`
 
-创建玩家信息。
+创建玩家信息，需要查分器用户开启 `allow_third_party_write_data` 权限。
 
 #### 请求体
 
-| 字段名 | 字段类型 | 说明 |
+[Player](#Player)
+
+### GET `/api/v0/maimai/player/{friend_code}`
+
+通过好友码获取玩家信息，需要查分器用户开启 `allow_third_party_fetch_player` 权限。
+
+#### URL 参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `friend_code` | `int` | 好友码 |
+
+#### 响应体
+
+[Player](#Player)
+
+### GET `/api/v0/maimai/player/qq/{qq}`
+
+通过 QQ 号获取玩家信息，需要查分器用户开启 `allow_third_party_fetch_player` 权限。
+
+#### URL 参数
+
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `qq` | `int` | 查分器用户绑定的 QQ 号 |
+
+#### 响应体
+
+[Player](#Player)
+
+### GET `/api/v0/maimai/player/{friend_code}/best`
+
+获取玩家缓存谱面的最佳成绩，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
+
+#### URL 参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `friend_code` | `int` | 好友码 |
+
+#### 查询参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `song_id` | `int` | 曲目 ID，与 `song_name` 冲突 |
+| `song_name` | `string` | 曲名，与 `song_id` 冲突 |
+| `level_index` | [`LevelIndex`](#LevelIndex) | 难度 |
+| `song_type` | [`SongType`](#SongType) | 谱面类型 |
+
+### GET `/api/v0/maimai/player/{friend_code}/bests`
+
+获取玩家缓存的 Best 50，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
+
+#### URL 参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `friend_code` | `int` | 好友码 |
+
+#### 响应体
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `standard_total` | `int` | 标准谱面 Best 35 总分 |
+| `dx_total` | `int` | DX 谱面 Best 15 总分 |
+| `standard` | [`Score[]`](#Score) | 标准谱面 Best 35 列表 |
+| `dx` | [`Score[]`](#Score) | DX 谱面 Best 15 列表 |
+
+### GET `/api/v0/maimai/player/{friend_code}/bests`
+
+获取玩家缓存单曲所有谱面的成绩，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
+
+#### URL 参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `friend_code` | `int` | 好友码 |
+
+#### 查询参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `song_id` | `int` | 曲目 ID，与 `song_name` 冲突 |
+| `song_name` | `string` | 曲名，与 `song_id` 冲突 |
+| `song_type` | [`SongType`](#SongType) | 谱面类型 |
+
+### POST `/api/v0/maimai/player/{friend_code}/scores`
+
+上传玩家成绩，需要查分器用户开启 `allow_third_party_write_data` 权限。
+
+#### 请求体
+
+JSON 格式的玩家成绩：
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `scores` | [`Score[]`](#Score) | 玩家成绩 |
+
+#### 响应体
+
+[Score[]](#Score)
+
+### GET `/api/v0/maimai/player/{friend_code}/recents`
+
+获取玩家缓存的 Recent 50，按照 `play_time` 排序，需要使用增量爬取。
+
+#### URL 参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `friend_code` | `int` | 好友码 |
+
+#### 响应体
+
+[Score[]](#Score)
+
+### GET `/api/v0/maimai/player/{friend_code}/plate/{plate_id}`
+
+获取玩家姓名框进度。
+
+#### URL 参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `friend_code` | `int` | 好友码 |
+| `plate_id` | `int` | 姓名框 ID |
+
+#### 响应体
+
+[Plate](#Collection)
+
+### GET `/api/v0/maimai/song/list`
+
+获取曲目列表。
+
+#### 响应体
+
+[Song[]](#Song)
+
+### GET `/api/v0/maimai/plate/list`
+
+获取姓名框列表。
+
+#### 响应体
+
+[Plate[]](#Collection)
+
+### GET `/api/v0/maimai/frame/list`
+
+获取背景列表。
+
+#### 响应体
+
+[Frame[]](#Collection)
+
+#### 查询参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `required` | `bool` | 值可空，是否包含曲目需求，默认值为 `false` |
+
+## 结构体
+
+### Player
+
+玩家
+
+| 字段名 | 类型 | 说明 |
 |-|-|-|
 | `name` | `string` | 玩家游戏内名称 |
 | `rating` | `int` | 玩家 DX Rating |
@@ -28,3 +207,162 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 | `rating_rank_url` | `string` | 玩家 DX Rating 背景图 URL |
 | `course_rank_url` | `string` | 玩家段位图 URL |
 | `class_rank_url` | `string` | 玩家阶级图 URL |
+
+### Score
+
+游玩成绩
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `id` | `int` | 曲目 ID |
+| `song_name` | `string` | 曲名 |
+| `level` | `string` | 难度标级，如 `14+` |
+| `level_index` | [`LevelIndex`](#LevelIndex) | 难度 |
+| `achievements` | `float` | 达成率 |
+| `fc` | [`FCType`](#FCType) | 值可空，FULL COMBO 类型 |
+| `fs` | [`FSType`](#FSType) | 值可空，FULL SYNC 类型 |
+| `dx_score` | `int` | DX 分数 |
+| `dx_rating` | `float` | DX Rating，计算时需要向下取整 |
+| `rate` | [`RateType`](#RateType) | 评级类型 |
+| `type` | [`SongType`](#SongType) | 谱面类型 |
+| `play_time` | `string` | 值可空，游玩的 UTC 时间，精确到分钟 |
+| `upload_time` | `string` | 成绩被同步时的 UTC 时间 |
+
+
+### Song
+
+曲目
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `id` | `int` | 曲目 ID |
+| `title` | `string` | 曲名 |
+| `artist` | `string` | 艺术家 |
+| `genre` | `string` | 曲目分类 |
+| `bpm` | `int` | 曲目 BPM |
+| `version` | `int` | 曲目首次出现版本 |
+| `difficulties` | [`SongDifficulties`](#SongDifficulties) | 谱面难度 |
+
+### SongDifficulties
+
+谱面难度
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `standard` | [`SongDifficulty[]`](#SongDifficulty) | 曲目标准谱面难度列表 |
+| `dx` | [`SongDifficulty[]`](#SongDifficulty) | 曲目 DX 谱面难度列表 |
+
+### SongDifficulty
+
+谱面难度
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `type` | [`SongType`](#SongType) | 谱面类型 |
+| `difficulty` | [`LevelIndex`](#LevelIndex) | 难度 |
+| `level` | `string` | 难度标级 |
+| `level_value` | `float` | 谱面定数 |
+| `note_designer` | `string` | 谱师 |
+| `version` | `int` | 谱面首次出现版本 |
+
+### Collection
+
+收藏品
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `id` | `int` | 收藏品 ID |
+| `name` | `string` | 收藏品名称 |
+| `description` | `string` | 收藏品说明 |
+| `required` | [`CollectionRequired[]`](#CollectionRequired) | 收藏品要求 |
+
+### CollectionRequired
+
+收藏品要求
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `difficulties` | `int[]` | 值可空，要求的谱面难度 |
+| `rate` | [`RateType`](#RateType) | 值可空，要求的评级类型 |
+| `fc` | [`FCType`](#FCType) | 值可空，要求的 FULL COMBO 类型 |
+| `fs` | [`FSType`](#FSType) | 值可空，要求的 FULL SYNC 类型 |
+| `songs` | [`CollectionRequiredSong[]`](#CollectionRequiredSong) | 值可空，要求的曲目 |
+| `completed` | `bool` | 值可空，要求是否全部完成 |
+
+### CollectionRequiredSong
+
+收藏品要求曲目
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `id` | `int` | 曲目 ID |
+| `title` | `string` | 曲名 |
+| `type` | [`SongType`](#SongType) | 谱面类型 |
+| `completed` | `bool` | 值可空，要求的曲目是否完成 |
+| `completed_difficulties` | `int[]` | 值可空，已完成的难度 |
+
+## 枚举类型
+
+### LevelIndex
+
+难度
+
+| 值 | 类型 | 说明 |
+|-|-|-|
+| `0` | `int` | BASIC |
+| `1` | `int` | ADVANCED |
+| `2` | `int` | EXPERT |
+| `3` | `int` | MASTER |
+| `4` | `int` | Re:MASTER |
+
+### FCType
+
+FULL COMBO 类型
+
+| 值 | 类型 | 说明 |
+|-|-|-|
+| `app` | `string` | AP+ |
+| `ap` | `string` | AP |
+| `fcp` | `string` | FC+ |
+| `fc` | `string` | FC |
+
+### FSType
+
+FULL SYNC 类型
+
+| 值 | 类型 | 说明 |
+|-|-|-|
+| `fsdp` | `string` | FSD+ |
+| `fsd` | `string` | FSD |
+| `fsp` | `string` | FS+ |
+| `fs` | `string` | FS |
+
+### RateType
+
+评级类型
+
+| 值 | 类型 | 说明 |
+|-|-|-|
+| `sssp` | `string` | SSS+ |
+| `sss` | `string` | SSS |
+| `ssp` | `string` | SS+ |
+| `ss` | `string` | SS |
+| `sp` | `string` | S+ |
+| `s` | `string` | S |
+| `aaa` | `string` | AAA |
+| `aa` | `string` | AA |
+| `a` | `string` | A |
+| `bbb` | `string` | BBB |
+| `bb` | `string` | BB |
+| `b` | `string` | B |
+| `c` | `string` | C |
+| `d` | `string` | D |
+
+### SongType
+
+谱面类型
+
+| 值 | 类型 | 说明 |
+|-|-|-|
+| `standard` | `string` | 标准谱面 |
+| `dx` | `string` | DX 谱面 |
