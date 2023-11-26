@@ -46,7 +46,6 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 #### URL 参数
 
-
 | 参数名 | 类型 | 说明 |
 |-|-|-|
 | `qq` | `int` | 查分器用户绑定的 QQ 号 |
@@ -114,6 +113,12 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 ## POST `/api/v0/maimai/player/{friend_code}/scores`
 
 上传玩家成绩，需要查分器用户开启 `allow_third_party_write_data` 权限。
+
+#### URL 参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `friend_code` | `int` | 好友码 |
 
 #### 请求体
 
