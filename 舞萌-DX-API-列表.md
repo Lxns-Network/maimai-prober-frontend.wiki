@@ -134,7 +134,7 @@ JSON 格式的玩家成绩：
 
 ## GET `/api/v0/maimai/player/{friend_code}/recents`
 
-获取玩家缓存的 Recent 50，按照 `play_time` 排序，需要使用增量爬取。
+获取玩家缓存的 Recent 50（仅增量爬取可用），按照 `play_time` 排序，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
 
 #### URL 参数
 
