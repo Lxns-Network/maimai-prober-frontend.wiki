@@ -18,9 +18,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 | `message` | `string` | 值可空，请求失败理由 |
 | `data` | `dict` 或 `list` | 值可空，请求结果 |
 
-## 舞萌 DX
-
-### POST `/api/v0/maimai/player`
+## POST `/api/v0/maimai/player`
 
 创建玩家信息，需要查分器用户开启 `allow_third_party_write_data` 权限。
 
@@ -28,7 +26,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 [Player](#Player)
 
-### GET `/api/v0/maimai/player/{friend_code}`
+## GET `/api/v0/maimai/player/{friend_code}`
 
 通过好友码获取玩家信息，需要查分器用户开启 `allow_third_party_fetch_player` 权限。
 
@@ -42,7 +40,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 [Player](#Player)
 
-### GET `/api/v0/maimai/player/qq/{qq}`
+## GET `/api/v0/maimai/player/qq/{qq}`
 
 通过 QQ 号获取玩家信息，需要查分器用户开启 `allow_third_party_fetch_player` 权限。
 
@@ -57,7 +55,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 [Player](#Player)
 
-### GET `/api/v0/maimai/player/{friend_code}/best`
+## GET `/api/v0/maimai/player/{friend_code}/best`
 
 获取玩家缓存谱面的最佳成绩，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
 
@@ -76,7 +74,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 | `level_index` | [`LevelIndex`](#LevelIndex) | 难度 |
 | `song_type` | [`SongType`](#SongType) | 谱面类型 |
 
-### GET `/api/v0/maimai/player/{friend_code}/bests`
+## GET `/api/v0/maimai/player/{friend_code}/bests`
 
 获取玩家缓存的 Best 50，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
 
@@ -95,7 +93,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 | `standard` | [`Score[]`](#Score) | 标准谱面 Best 35 列表 |
 | `dx` | [`Score[]`](#Score) | DX 谱面 Best 15 列表 |
 
-### GET `/api/v0/maimai/player/{friend_code}/bests`
+## GET `/api/v0/maimai/player/{friend_code}/bests`
 
 获取玩家缓存单曲所有谱面的成绩，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
 
@@ -113,7 +111,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 | `song_name` | `string` | 曲名，与 `song_id` 冲突 |
 | `song_type` | [`SongType`](#SongType) | 谱面类型 |
 
-### POST `/api/v0/maimai/player/{friend_code}/scores`
+## POST `/api/v0/maimai/player/{friend_code}/scores`
 
 上传玩家成绩，需要查分器用户开启 `allow_third_party_write_data` 权限。
 
@@ -129,7 +127,7 @@ JSON 格式的玩家成绩：
 
 [Score[]](#Score)
 
-### GET `/api/v0/maimai/player/{friend_code}/recents`
+## GET `/api/v0/maimai/player/{friend_code}/recents`
 
 获取玩家缓存的 Recent 50，按照 `play_time` 排序，需要使用增量爬取。
 
@@ -143,7 +141,7 @@ JSON 格式的玩家成绩：
 
 [Score[]](#Score)
 
-### GET `/api/v0/maimai/player/{friend_code}/plate/{plate_id}`
+## GET `/api/v0/maimai/player/{friend_code}/plate/{plate_id}`
 
 获取玩家姓名框进度。
 
@@ -158,7 +156,7 @@ JSON 格式的玩家成绩：
 
 [Plate](#Collection)
 
-### GET `/api/v0/maimai/song/list`
+## GET `/api/v0/maimai/song/list`
 
 获取曲目列表。
 
@@ -166,7 +164,7 @@ JSON 格式的玩家成绩：
 
 [Song[]](#Song)
 
-### GET `/api/v0/maimai/plate/list`
+## GET `/api/v0/maimai/plate/list`
 
 获取姓名框列表。
 
@@ -174,7 +172,7 @@ JSON 格式的玩家成绩：
 
 [Plate[]](#Collection)
 
-### GET `/api/v0/maimai/frame/list`
+## GET `/api/v0/maimai/frame/list`
 
 获取背景列表。
 
