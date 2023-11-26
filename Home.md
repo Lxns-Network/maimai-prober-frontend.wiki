@@ -18,3 +18,4 @@
 
 - 申请成为开发者
 - [舞萌 DX API 列表](https://github.com/Lxns-Network/maimai-prober-frontend/wiki/%E8%88%9E%E8%90%8C-DX-API-%E5%88%97%E8%A1%A8)
+- 中二节奏 API 列表
