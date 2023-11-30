@@ -280,7 +280,6 @@ JSON 格式的玩家成绩：
 | `note_designer` | `string` | 谱师 |
 | `version` | `int` | 谱面首次出现版本 |
 | `notes` | [`Notes`](#Notes) | 值可空，谱面物量 |
-| `max_score` | `int` | 总 DX 分数 |
 
 ### Notes
 
