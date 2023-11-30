@@ -165,9 +165,18 @@ JSON 格式的玩家成绩：
 
 获取曲目列表。
 
+#### 查询参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `notes` | `bool` | 值可空，是否包含谱面物量，默认值为 `false` |
+
 #### 响应体
 
-[Song[]](#Song)
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| songs | [Song[]](#Song) | 曲目列表 |
+| versions | [Version[]](#Version) | 曲目版本列表 |
 
 ## GET `/api/v0/maimai/plate/list`
 
@@ -175,21 +184,25 @@ JSON 格式的玩家成绩：
 
 #### 响应体
 
-[Plate[]](#Collection)
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `plates` | [Plate[]](#Collection) | 姓名框列表 |
 
 ## GET `/api/v0/maimai/frame/list`
 
 获取背景列表。
-
-#### 响应体
-
-[Frame[]](#Collection)
 
 #### 查询参数
 
 | 参数名 | 类型 | 说明 |
 |-|-|-|
 | `required` | `bool` | 值可空，是否包含曲目需求，默认值为 `false` |
+
+#### 响应体
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `frames` | [Frame[]](#Collection) | 背景列表 |
 
 ## 结构体
 
@@ -231,7 +244,6 @@ JSON 格式的玩家成绩：
 | `play_time` | `string` | 值可空，游玩的 UTC 时间，精确到分钟 |
 | `upload_time` | `string` | 成绩被同步时的 UTC 时间 |
 
-
 ### Song
 
 曲目
@@ -267,6 +279,31 @@ JSON 格式的玩家成绩：
 | `level_value` | `float` | 谱面定数 |
 | `note_designer` | `string` | 谱师 |
 | `version` | `int` | 谱面首次出现版本 |
+| `notes` | [`Notes`](#Notes) | 值可空，谱面物量 |
+| `max_score` | `int` | 总 DX 分数 |
+
+### Notes
+
+谱面物量
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `total` | `int` | 总物量 |
+| `tap` | `int` | TAP 物量 |
+| `hold` | `int` | HOLD 物量 |
+| `slide` | `int` | SLIDE 物量 |
+| `touch` | `int` | TOUCH 物量 |
+| `break` | `int` | BREAK 物量 |
+
+### Version
+
+曲目版本
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `id` | `int` | 内部 ID |
+| `title` | `string` | 版本标题 |
+| `version` | `int` | 主要版本 ID |
 
 ### Collection
 
