@@ -175,8 +175,9 @@ JSON 格式的玩家成绩：
 
 | 字段名 | 类型 | 说明 |
 |-|-|-|
-| songs | [Song[]](#Song) | 曲目列表 |
-| versions | [Version[]](#Version) | 曲目版本列表 |
+| `songs` | [Song[]](#Song) | 曲目列表 |
+| `genres` | [Genre[]](#Genre) | 乐曲分类列表 |
+| `versions` | [Version[]](#Version) | 曲目版本列表 |
 
 ## GET `/api/v0/maimai/plate/list`
 
@@ -293,6 +294,16 @@ JSON 格式的玩家成绩：
 | `slide` | `int` | SLIDE 物量 |
 | `touch` | `int` | TOUCH 物量 |
 | `break` | `int` | BREAK 物量 |
+
+### Genre
+
+乐曲分类
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `id` | `int` | 内部 ID |
+| `title` | `string` | 分类标题 |
+| `genre` | `string` | 分类标题（日文） |
 
 ### Version
 
