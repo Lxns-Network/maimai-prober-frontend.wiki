@@ -7,6 +7,8 @@
 Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 ```
 
+在本查分器中，同一首曲目的**标准、DX 谱面的曲目 ID 一致**，不存在大于 10000 的曲目 ID（如有，均会对 10000 取余处理）。
+
 ## 响应结构
 
 结果将会以 JSON 格式响应：
@@ -179,6 +181,16 @@ JSON 格式的玩家成绩：
 | `genres` | [Genre[]](#Genre) | 乐曲分类列表 |
 | `versions` | [Version[]](#Version) | 曲目版本列表 |
 
+## GET `/api/v0/maimai/alias/list`
+
+获取曲目别名列表。
+
+#### 响应体
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `aliases` | [Alias[]](#Alias) | 曲目别名列表 |
+
 ## GET `/api/v0/maimai/plate/list`
 
 获取姓名框列表。
@@ -314,6 +326,15 @@ JSON 格式的玩家成绩：
 | `id` | `int` | 内部 ID |
 | `title` | `string` | 版本标题 |
 | `version` | `int` | 主要版本 ID |
+
+### Alias
+
+曲目别名
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `song_id` | `int` | 曲目 ID |
+| `aliases` | `string[]` | 曲目所有别名 |
 
 ### Collection
 
