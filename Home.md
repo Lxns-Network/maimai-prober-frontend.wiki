@@ -1,6 +1,6 @@
 # 欢迎
 
-欢迎来到落雪咖啡屋 maimai DX 查分器的 GitHub 文档！
+欢迎来到[落雪咖啡屋 maimai DX 查分器](https://maimai.lxns.net/)的 GitHub 文档！
 
 在这里，你可以作为用户查阅基本的查分器使用方法，也可以作为开发者了解如何对接查分器。
 
