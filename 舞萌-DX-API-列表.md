@@ -341,9 +341,9 @@ JSON 格式的玩家成绩：
 |-|-|-|
 | `id` | `int` | 收藏品 ID |
 | `name` | `string` | 收藏品名称 |
-| `color` | `string` | 仅玩家称号，玩家称号颜色 |
-| `description` | `string` | 收藏品说明 |
-| `required` | [`CollectionRequired[]`](#CollectionRequired) | 收藏品要求 |
+| `color` | `string` | 值可空，仅玩家称号，称号颜色 |
+| `description` | `string` | 值可空，收藏品说明 |
+| `required` | [`CollectionRequired[]`](#CollectionRequired) | 值可空，收藏品要求 |
 
 ### CollectionRequired
 
