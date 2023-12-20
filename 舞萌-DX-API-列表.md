@@ -229,13 +229,10 @@ JSON 格式的玩家成绩：
 | `rating` | `int` | 玩家 DX Rating |
 | `friend_code` | `int` | 玩家好友码 |
 | `trophy` | [`Trophy`](#Trophy) | 玩家称号 |
-| `course_rank` | `int` | 玩家段位 |
-| `class_rank` | `int` | 玩家阶级 |
+| `course_rank` | `int` | 玩家段位 ID |
+| `class_rank` | `int` | 玩家阶级 ID |
 | `star` | `int` | 玩家搭档觉醒数 |
 | `icon_url` | `string` | 玩家头像 URL |
-| `rating_rank_url` | `string` | 玩家 DX Rating 背景图 URL |
-| `course_rank_url` | `string` | 玩家段位图 URL |
-| `class_rank_url` | `string` | 玩家阶级图 URL |
 
 ### Score
 
