@@ -228,7 +228,7 @@ JSON 格式的玩家成绩：
 | `name` | `string` | 玩家游戏内名称 |
 | `rating` | `int` | 玩家 DX Rating |
 | `friend_code` | `int` | 玩家好友码 |
-| `trophy` | [`Trophy`](#Trophy) | 玩家称号 |
+| `trophy` | [`Trophy`](#Collection) | 玩家称号 |
 | `course_rank` | `int` | 玩家段位 ID |
 | `class_rank` | `int` | 玩家阶级 ID |
 | `star` | `int` | 玩家搭档觉醒数 |
@@ -341,6 +341,7 @@ JSON 格式的玩家成绩：
 |-|-|-|
 | `id` | `int` | 收藏品 ID |
 | `name` | `string` | 收藏品名称 |
+| `color` | `string` | 仅玩家称号，玩家称号颜色 |
 | `description` | `string` | 收藏品说明 |
 | `required` | [`CollectionRequired[]`](#CollectionRequired) | 收藏品要求 |
 
