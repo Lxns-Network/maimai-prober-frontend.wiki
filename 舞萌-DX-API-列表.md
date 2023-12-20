@@ -150,7 +150,7 @@ JSON 格式的玩家成绩：
 
 ## GET `/api/v0/maimai/player/{friend_code}/plate/{plate_id}`
 
-获取玩家姓名框进度。
+获取玩家姓名框进度，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
 
 #### URL 参数
 
