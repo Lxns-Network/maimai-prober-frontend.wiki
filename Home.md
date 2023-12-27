@@ -11,7 +11,7 @@
 - 注册并登录到查分器
 - [同步游戏数据](https://github.com/Lxns-Network/maimai-prober-frontend/wiki/%E5%90%8C%E6%AD%A5%E6%B8%B8%E6%88%8F%E6%95%B0%E6%8D%AE)
 - 成绩管理
-- 使用 LxBot 查询成绩
+- [使用 LxBot 查询成绩](https://github.com/Lxns-Network/maimai-prober-frontend/wiki/%E4%BD%BF%E7%94%A8-LxBot-%E6%9F%A5%E8%AF%A2%E6%88%90%E7%BB%A9)
 - [常见问题](https://github.com/Lxns-Network/maimai-prober-frontend/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 
 ## 开发者文档
