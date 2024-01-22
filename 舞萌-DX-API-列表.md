@@ -225,14 +225,20 @@ JSON 格式的玩家成绩：
 
 | 字段名 | 类型 | 说明 |
 |-|-|-|
-| `name` | `string` | 玩家游戏内名称 |
+| `name` | `string` | 游戏内名称 |
 | `rating` | `int` | 玩家 DX Rating |
-| `friend_code` | `int` | 玩家好友码 |
-| `trophy` | [`Trophy`](#Collection) | 玩家称号 |
-| `course_rank` | `int` | 玩家段位 ID |
-| `class_rank` | `int` | 玩家阶级 ID |
-| `star` | `int` | 玩家搭档觉醒数 |
-| `icon_url` | `string` | 玩家头像 URL |
+| `friend_code` | `int` | 好友码 |
+| `trophy` | [`Trophy`](#Collection) | 仅[获取玩家信息](#get-apiv0maimaiplayerfriend_code)返回，称号 |
+| `trophy_name` | `string` | 仅[创建玩家信息](#post-apiv0maimaiplayer)必选，称号 |
+| `course_rank` | `int` | 段位 ID |
+| `class_rank` | `int` | 阶级 ID |
+| `star` | `int` | 搭档觉醒数 |
+| `icon_url` | `string` | 头像 URL |
+| `name_plate` | [`NamePlate`](#Collection) | 姓名框 |
+| `frame` | [`Frame`](#Collection) | 背景 |
+| `upload_time` | `string` | 仅[获取玩家信息](#get-apiv0maimaiplayerfriend_code)返回，玩家被同步时的 UTC 时间 |
+
+> `icon_url` 与 `trophy_name` 参数可能会在后续变更，请开发者注意。
 
 ### Score
 
@@ -252,7 +258,7 @@ JSON 格式的玩家成绩：
 | `rate` | [`RateType`](#RateType) | 评级类型 |
 | `type` | [`SongType`](#SongType) | 谱面类型 |
 | `play_time` | `string` | 值可空，游玩的 UTC 时间，精确到分钟 |
-| `upload_time` | `string` | 成绩被同步时的 UTC 时间 |
+| `upload_time` | `string` | 仅获取 `Score` 时返回，成绩被同步时的 UTC 时间 |
 
 ### Song
 
