@@ -22,7 +22,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 ## POST `/api/v0/maimai/player`
 
-创建玩家信息，需要查分器用户开启 `allow_third_party_write_data` 权限。
+创建或修改玩家信息。当好友码被绑定时，需要查分器用户开启 `allow_third_party_write_data` 权限。
 
 #### 请求体
 
@@ -30,7 +30,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 ## GET `/api/v0/maimai/player/{friend_code}`
 
-通过好友码获取玩家信息，需要查分器用户开启 `allow_third_party_fetch_player` 权限。
+通过好友码获取玩家信息。当好友码被绑定时，需要查分器用户开启 `allow_third_party_fetch_player` 权限。
 
 #### URL 参数
 
@@ -44,7 +44,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 ## GET `/api/v0/maimai/player/qq/{qq}`
 
-通过 QQ 号获取玩家信息，需要查分器用户开启 `allow_third_party_fetch_player` 权限。
+通过 QQ 号获取玩家信息。当好友码被绑定时，需要查分器用户开启 `allow_third_party_fetch_player` 权限。
 
 #### URL 参数
 
@@ -58,7 +58,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 ## GET `/api/v0/maimai/player/{friend_code}/best`
 
-获取玩家缓存谱面的最佳成绩，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
+获取玩家缓存谱面的最佳成绩。当好友码被绑定时，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
 
 #### URL 参数
 
@@ -77,7 +77,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 ## GET `/api/v0/maimai/player/{friend_code}/bests`
 
-获取玩家缓存的 Best 50，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
+获取玩家缓存的 Best 50。当好友码被绑定时，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
 
 #### URL 参数
 
@@ -96,7 +96,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 ## GET `/api/v0/maimai/player/{friend_code}/bests`
 
-获取玩家缓存单曲所有谱面的成绩，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
+获取玩家缓存单曲所有谱面的成绩。当好友码被绑定时，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
 
 #### URL 参数
 
@@ -114,7 +114,7 @@ Authorization: 9sKKK47Ewi20OroB8mhr_0zOiHO3n7jwTaU9atcf2dc=
 
 ## POST `/api/v0/maimai/player/{friend_code}/scores`
 
-上传玩家成绩，需要查分器用户开启 `allow_third_party_write_data` 权限。
+上传玩家成绩。当好友码被绑定时，需要查分器用户开启 `allow_third_party_write_data` 权限。
 
 #### URL 参数
 
@@ -136,7 +136,7 @@ JSON 格式的玩家成绩：
 
 ## GET `/api/v0/maimai/player/{friend_code}/recents`
 
-获取玩家缓存的 Recent 50（仅增量爬取可用），按照 `play_time` 排序，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
+获取玩家缓存的 Recent 50（仅增量爬取可用），按照 `play_time` 排序。当好友码被绑定时，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
 
 #### URL 参数
 
@@ -150,7 +150,7 @@ JSON 格式的玩家成绩：
 
 ## GET `/api/v0/maimai/player/{friend_code}/plate/{plate_id}`
 
-获取玩家姓名框进度，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
+获取玩家姓名框进度。当好友码被绑定时，需要查分器用户开启 `allow_third_party_fetch_scores` 权限。
 
 #### URL 参数
 
