@@ -132,9 +132,24 @@ JSON 格式的玩家成绩：
 |-|-|-|
 | `scores` | [`Score[]`](#Score) | 玩家成绩 |
 
-#### 响应体
+#### 请求示例
 
-[Score[]](#Score)
+```json
+{
+    "scores": [
+        {
+            "id": 834,
+            "type": "standard",
+            "level_index": 4,
+            "achievements": 101,
+            "fc": null,
+            "fs": null,
+            "dx_score": 0,
+            "play_time": "2023-12-31T16:00:00Z"
+        }
+    ]
+}
+```
 
 ## GET `/api/v0/maimai/player/{friend_code}/recents`
 
@@ -249,15 +264,15 @@ JSON 格式的玩家成绩：
 | 字段名 | 类型 | 说明 |
 |-|-|-|
 | `id` | `int` | 曲目 ID |
-| `song_name` | `string` | 曲名 |
-| `level` | `string` | 难度标级，如 `14+` |
+| `song_name` | `string` | 仅获取 `Score` 时返回，曲名 |
+| `level` | `string` | 仅获取 `Score` 时返回，难度标级，如 `14+` |
 | `level_index` | [`LevelIndex`](#LevelIndex) | 难度 |
 | `achievements` | `float` | 达成率 |
 | `fc` | [`FCType`](#FCType) | 值可空，FULL COMBO 类型 |
 | `fs` | [`FSType`](#FSType) | 值可空，FULL SYNC 类型 |
 | `dx_score` | `int` | DX 分数 |
-| `dx_rating` | `float` | DX Rating，计算时需要向下取整 |
-| `rate` | [`RateType`](#RateType) | 评级类型 |
+| `dx_rating` | `float` | 仅获取 `Score` 时返回，DX Rating，计算时需要向下取整 |
+| `rate` | [`RateType`](#RateType) | 仅获取 `Score` 时返回，评级类型 |
 | `type` | [`SongType`](#SongType) | 谱面类型 |
 | `play_time` | `string` | 值可空，游玩的 UTC 时间，精确到分钟 |
 | `upload_time` | `string` | 仅获取 `Score` 时返回，成绩被同步时的 UTC 时间 |
