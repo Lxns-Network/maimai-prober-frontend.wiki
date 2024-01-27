@@ -163,11 +163,19 @@ JSON 格式的玩家成绩：
 
 获取曲目列表。
 
+#### 查询参数
+
+| 参数名 | 类型 | 说明 |
+|-|-|-|
+| `notes` | `bool` | 值可空，是否包含谱面物量，默认值为 `false` |
+
 #### 响应体
 
 | 字段名 | 类型 | 说明 |
 |-|-|-|
 | `songs` | [Song[]](#Song) | 曲目列表 |
+| `genres` | [Genre[]](#Genre) | 乐曲分类列表 |
+| `versions` | [Version[]](#Version) | 曲目版本列表 |
 
 ## GET `/api/v0/chunithm/alias/list`
 
@@ -232,17 +240,10 @@ JSON 格式的玩家成绩：
 | `id` | `int` | 曲目 ID |
 | `title` | `string` | 曲名 |
 | `artist` | `string` | 艺术家 |
-| `genre` | [`Genre`](#Genre) | 曲目分类 |
+| `genre` | `string` | 曲目分类 |
+| `bpm` | `int` | 曲目 BPM |
+| `version` | `int` | 曲目首次出现版本 |
 | `difficulties` | [`SongDifficulty[]`](#SongDifficulty) | 谱面难度 |
-
-### Genre
-
-曲目分类
-
-| 字段名 | 类型 | 说明 |
-|-|-|-|
-| `id` | `int` | 内部 ID |
-| `name` | `string` | 分类名称 |
 
 ### SongDifficulty
 
@@ -253,6 +254,41 @@ JSON 格式的玩家成绩：
 | `difficulty` | [`LevelIndex`](#LevelIndex) | 难度 |
 | `level` | `string` | 难度标级 |
 | `level_value` | `float` | 谱面定数 |
+| `note_designer` | `string` | 谱师 |
+| `version` | `int` | 谱面首次出现版本 |
+| `notes` | [`Notes`](#Notes) | 值可空，谱面物量 |
+
+### Notes
+
+谱面物量
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `total` | `int` | 总物量 |
+| `tap` | `int` | TAP 物量 |
+| `hold` | `int` | HOLD 物量 |
+| `slide` | `int` | SLIDE 物量 |
+| `air` | `int` | AIR 物量 |
+| `flick` | `int` | FLICK 物量 |
+
+### Genre
+
+乐曲分类
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `id` | `int` | 内部 ID |
+| `genre` | `string` | 分类标题（日文） |
+
+### Version
+
+曲目版本
+
+| 字段名 | 类型 | 说明 |
+|-|-|-|
+| `id` | `int` | 内部 ID |
+| `title` | `string` | 版本标题 |
+| `version` | `int` | 主要版本 ID |
 
 ### Alias
 
